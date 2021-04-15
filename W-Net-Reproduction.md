@@ -17,6 +17,8 @@ One of the training runs was done with a dropout rate of 0.1.
 
 
 ### Our Setup and Code Replication
+
+#### ...
 The W-Net paper did not publish the code they work with directly. The community is left to reproduce the results by implementing their own W-Net. The actual architecture stemming from the U-Net concept, has a simple implementation and is based on deep learning standards. Mostly existing of convolutions and pooling, the structure from figure 1 can be implemented without much trouble. Reconstruction loss is also fairly straight forward, our implementation uses the [binary cross entropy from PyTorch](https://pytorch.org/docs/stable/nn.functional.html#binary-cross-entropy). 
 ![learning model depiction](https://i.imgur.com/XYpchw7.png)
 **Figure x:** The idea of the W-NET in our circumstances.
@@ -31,11 +33,18 @@ Ideally, a normalized cut (n-cut) would be used to segment the image and use thi
 Due to the difficulty and the differences with which soft n cut can be implemented, there will be many differences in training and evaluating the results
 
 ### Ablation: Training More and Training on Less
-We trained the model on multiple datasets. Of course, not all datasets are created equal. Some have large images, other have smaller images. Some are rectangular, some square. For this reason, cropping is required when training W-Net. It expects 224*224 images. Then there is the size of the dataset. The model was trained on VOC2012, a set of 17,000 images. Therefore, we chose not to augment any data. 
-[Now, what happens when training on a subset of these images?]
+We trained the model on multiple datasets. Of course, not all datasets are created equal. Some have large images, other have smaller images. Some are rectangular, some square. For this reason, cropping is required when training W-Net. It expects 224*224 images. Then there is the size of the dataset. 
 
-#### Running Test Evaluations on Different Datasets
-After training...
+##### Training on BSDS500
+[BSDS500[(https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html) only has 500 images, which uses 300 images for 
+
+##### Training on CityScapes
+
+##### Training on VOC2021
+The model was trained on VOC2012, a set of 17,000 images. Therefore, we chose not to augment any data. 
+Our final After training on 17,000 images of the VOC2012 testset,
+
+
 
 ### Combining Both Ablations to Aim for High Scoring Benchmarks
 [todo: metric evaluation and compare some well-performing experiments]

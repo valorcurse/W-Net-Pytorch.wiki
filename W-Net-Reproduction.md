@@ -20,7 +20,7 @@ One of the training runs was done with a dropout rate of 0.1.
 The W-Net paper did not publish the code they work with directly. The community is left to reproduce the results by implementing their own W-Net. The actual architecture stemming from the U-Net concept, has a simple implementation and is based on deep learning standards. Mostly existing of convolutions and pooling, the structure from figure 1 can be implemented without much trouble. Reconstruction loss is also fairly straight forward, our implementation uses the [binary cross entropy from PyTorch](https://pytorch.org/docs/stable/nn.functional.html#binary-cross-entropy). 
 ![learning model depiction](https://i.imgur.com/XYpchw7.png)
 **Figure x:** The idea of the W-NET in our circumstances.
-![gif](https://gfycat.com/darlinglightarcticseal.gif)
+![gif](https://cdn.discordapp.com/attachments/567333177375457280/832244322513846293/wnet.gif)
 
 
 ### Ablation: soft-n-cut Implementation Variation

@@ -1,5 +1,10 @@
 Like the [repo this was forked from](https://github.com/gr-b/W-Net-Pytorch), this is an implementation of the [W-Net paper](https://arxiv.org/abs/1711.08506). Our goal is to reproduce the paper and its results (though, without postprocessing). We also perform some ablation studies. This documentation offers a way to reproduce _our_ results and shows and explains our findings.
 
+<video width="320" height="240" controls>
+  <source src="https://thumbs.gfycat.com/DarlingLightArcticseal-mobile.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
+
 ### The W-Net Model in Short
 W-Net aims for unsupervised image segmentation. Its architecture consists of two consecutive U-Net Architectures. With a loss function over the first. The U-Net architecture is an autoencoder that does contractions with an expansion directly after. The contraction is a forwards step in the architecture that down convolutes several times. This extracts the image features, which are used to create segmentation and for reconstruction of the original image.
 

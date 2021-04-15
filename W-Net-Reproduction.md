@@ -23,7 +23,7 @@ The W-Net paper did not publish the code they work with directly. The community 
 
 The following gif is a progression of our training.
 
-![gif](https://freshcoders.nl/train.gif)
+![gif](https://i.imgur.com/8czps4v.gif)
 **Gif 1:** Progression of training [watch on external site](https://gfycat.com/darlinglightarcticseal)
 
 ### Ablation: soft-n-cut Implementation Variation

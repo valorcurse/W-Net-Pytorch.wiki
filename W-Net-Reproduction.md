@@ -72,6 +72,15 @@ Our final training run was training on 17,000 images of the VOC2012 data set.
   <img src="https://i.imgur.com/spZ7quk.png" width="200" />
 </p>
 
+### Evaluating on wheat
+
+<p style="display:block; margin-left: auto; margin-right: auto;">
+  <img src="https://i.imgur.com/WbvSQSS.png" width="200" />
+  <img src="https://i.imgur.com/ehuJdF0.png" width="200" /> 
+  <img src="https://i.imgur.com/DaSeXL2.png" width="200" />
+  <img src="https://i.imgur.com/4hp5GwJ.png" width="200" />
+</p>
+
 
 ### Combining Both Ablations to Aim for High Scoring Benchmarks
 [todo: metric evaluation and compare some well-performing experiments]

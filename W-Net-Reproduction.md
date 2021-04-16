@@ -57,10 +57,10 @@ Our final training run was training on 17,000 images of the VOC2012 data set.
 #### Evaluating on CityScapes
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
-  <img src="https://i.imgur.com/0C4tw16.png" width="200" />
-  <img src="https://i.imgur.com/hyddhRO.png" width="200" /> 
-  <img src="https://i.imgur.com/6Xf1bWS.png" width="200" />
-  <img src="https://i.imgur.com/CJeA8K9.png" width="200" />
+  <img src="https://i.imgur.com/eSx9W3d.png" width="200" />
+  <img src="https://i.imgur.com/hGiWtwQ.png" width="200" /> 
+  <img src="https://i.imgur.com/n92d8n6.png" width="200" />
+  <img src="https://i.imgur.com/7eLdi3g.png" width="200" />
 </p>
 
 

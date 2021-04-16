@@ -42,8 +42,9 @@ We have trained the model on a Nvidia GeForce GTX 1070. Training the final model
 The following gif is a progression of our training.
 (*Mind that there was a change of colormap halfway through the training because we didn't feel like the colormap we chose originally represented the segmentation correctly and due to time constraints we weren't able to retrain the whole model using one colormap*)
 
-![gif](https://freshcoders.nl/train.gif)  
-**Gif 1:** Progression of training [watch on external site](https://gfycat.com/darlinglightarcticseal)
+<img src="https://freshcoders.nl/train.gif" />
+
+**Gif 1:** Progression of training [watch on external site](https://freshcoders.nl/train.gif)
 
 Things to notice in the gif:
 - The noisiness of the segmentations are due to the high dropout rate (0.65). When running the model in evaluation mode it provides smooth surfaces.
@@ -80,7 +81,7 @@ CityScapes provides a large dataset of stereoimages from urban scenery.
 
 In these urban images, the model seems to be very good at segmenting roads and their markings. This is perhaps to be expected since there is a high contrast difference between the black roads and white markings. Once it gets to the minute details of the building, it starts to falter.
 
-### Evaluating on Global Wheat Detection [3]](https://www.kaggle.com/c/global-wheat-detection)
+### Evaluating on Global Wheat Detection [[3]](https://www.kaggle.com/c/global-wheat-detection)
 The Global Wheat Detection challenge on Kraggle provides a large dataset of aerial picture of wheat fields, where the correct detection of the wheat density can be used by a farmer to make management decisions.
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
@@ -94,8 +95,10 @@ The Global Wheat Detection challenge on Kraggle provides a large dataset of aeri
 ### Combining Both Ablations to Aim for High Scoring Benchmarks
 [todo: metric evaluation and compare some well-performing experiments]\
 
-### Evaluating on Old School Runescape  [3]](https://oldschool.runescape.com/)
+### Evaluating on Old School Runescape  [[4]](https://oldschool.runescape.com/)
 As a quick application of the model on a real-time application, we decide to try how well it would perform segmenting a virtual world like the one of Runescape. 
 
-![gif](https://s4.gifyu.com/images/seg-osrs.gif)Although far from perfect and mostly due to the model being trained for 224x224 images (which loses a lot of information),
+<img src="https://s4.gifyu.com/images/seg-osrs.gif" />
+
+Although far from perfect and mostly due to the model being trained for 224x224 images (which loses a lot of information),
 the application was able to segment the video stream in real-time and, depending on the location in-game, provide promising segmentations.

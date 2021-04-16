@@ -59,7 +59,7 @@ Things to notice in the gif:
 
 ### Evaluation
 
-Using the model trained on the **VOC2012** dataset, we evaluated its performance visually on multiple datasets.
+Using the model trained on the **[VOC2012](http://host.robots.ox.ac.uk:8080/pascal/VOC/voc2012/)** **[5]** dataset, we evaluated its performance visually on multiple datasets.
 The model did not, of course, perform perfectly everywhere. Although we believe this is more due our training process then the merits of the paper. 
 
 Below we will show you a couple of cherry-picked segmentations to show the potential of the algorithm, since due to time-constraints we cannot determine whether the poorer performance in some images is due to the algorithm or out specific reproduction.
@@ -117,6 +117,7 @@ promising segmentations.
 
 ## References
 
+
 **[1]** W-Net Pytorch, (2021), GitHub repository, [https://github.com/gr-b/W-Net-Pytorch/blob/master/soft_n_cut_loss.py](https://github.com/gr-b/W-Net-Pytorch/blob/master/soft_n_cut_loss.py)
 
 **[2]** Contour Detection and Hierarchical Image Segmentation , P. Arbelaez, M. Maire, C. Fowlkes and J. Malik.  IEEE TPAMI, Vol. 33, No. 5, pp. 898-916, May 2011.
@@ -125,3 +126,5 @@ promising segmentations.
 https://www.cityscapes-dataset.com/
 
 **[4]** David, Etienne, et al. "Global Wheat Head Detection (GWHD) dataset: a large and diverse dataset of high-resolution RGB-labelled images to develop and benchmark wheat head detection methods." _Plant Phenomics_ 2020 (2020).
+
+**[5]** The PASCAL Visual Object Classes (VOC) Challenge, Everingham, M., Van Gool, L., Williams, C. K. I., Winn, J. and Zisserman, A., International Journal of Computer Vision, 88(2), 303-338, 2010_

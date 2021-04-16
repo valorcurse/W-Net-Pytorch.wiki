@@ -1,7 +1,7 @@
 Like the [repo this was forked from](https://github.com/gr-b/W-Net-Pytorch), this is an implementation of the [W-Net paper](https://arxiv.org/abs/1711.08506). Our goal is to reproduce the paper and its results (though, without postprocessing). We also perform some ablation studies. This documentation offers a way to reproduce _our_ results and shows and explains our findings.
 
 ### The W-Net Model in Short
-W-Net aims for unsupervised image segmentation, a very popular problem which has been the subject of research for a long time. There are a few important studies that are relevant to, in particular *U-Net: Convolutional Networks for Biomedical Image Segmentation. Ronneberger, O. Fischer, P, Brox T (2015)* and *Normalized cuts and image segmentation. Shi, J. Malik, J (2000)*. U-Net is a model that is trained with labeled data and does supervised learning. W-Net does not require labeled data and learns without supervision. In this section, we will outline the paper's idea, 
+W-Net aims for unsupervised image segmentation, a very popular problem which has been the subject of research for a long time. There are a few important studies that are relevant to, in particular *U-Net: Convolutional Networks for Biomedical Image Segmentation. Ronneberger, O. Fischer, P, Brox T (2015)* and *Normalized cuts and image segmentation. Shi, J. Malik, J (2000)*. U-Net is a model that is trained with labeled data and does supervised learning. W-Net does not require labeled data and learns without supervision. In this section, we outline the paper's idea.
 
 #### W-Net Theory, Points of Attention and Pitfalls
 To understand the behaviour of the W-Net model, we look at the idea an the way a W-Net model is constructed. Its architecture consists of two consecutive U-Net Architectures. With a loss function over the first. The U-Net architecture is an autoencoder that does contractions with an expansion directly after. The contraction is a forwards step in the architecture that convolutes the images and does max pooling several times. This extracts the image features, which are used to create segmentation and for reconstruction of the original image.
@@ -33,8 +33,8 @@ One of the training runs was done with a dropout rate of 0.1, while the paper ha
 **Figure 3:** An intermediary result from our training. The first row has training images, the second images shows the generated segmentation.
 
 ### Ablation: soft-n-cut Implementation Variation
-Ideally, a normalized cut (n-cut) would be used to segment the image and use this as a backbone for the segmentations. That is, the segmentation loss is calculated against the value of the n-cut. This n-cut value is a strong condition in the W-Net model which which makes sure the segmentation is not overpowered by the reconstruction loss and as such, will be ineffective.
-[insert no-n-cut training loss image from paper]
+Ideally, a normalized cut (n-cut) would be used to segment the image and use this as a backbone for the segmentations. That is, the segmentation loss is calculated against the value of the n-cut. This n-cut value is a strong condition in the W-Net model which which makes sure the segmentation is not overpowered by the reconstruction loss and as such, will be ineffective. In the code another problem arises, also discussed in the paper; the n-cut formula is not differentiable. This gives rise to the need for *soft-n-cut*, a differentiable version of n-cut.
+[insert no-n-cut training loss image from paper & refer]
 Due to the difficulty and the differences with which soft-n-cut can be implemented, there will be many differences in training and evaluating the results. Additionally, the n-cut calculation is very heavy and will impact learning time strongly.
 
 In an earlier version of our code, we had a version of n-cut that all pixels to every other pixel.

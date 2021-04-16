@@ -6,7 +6,7 @@ W-Net aims for unsupervised image segmentation, a very popular problem which has
 #### W-Net Theory, Points of Attention and Pitfalls
 To understand the behaviour of the W-Net model, we look at the idea an the way a W-Net model is constructed. Its architecture consists of two consecutive U-Net Architectures. With a loss function over the first. The U-Net architecture is an autoencoder that does contractions with an expansion directly after. The contraction is a forwards step in the architecture that convolutes the images and does max pooling several times. This extracts the image features, which are used to create segmentation and for reconstruction of the original image.
 ![W-Net Structure](https://i.imgur.com/2srQC5O.png)  
-**Figure 1:** W-Net architechture, source: [W-Net paper](https://arxiv.org/abs/1711.08506)
+**Figure 1:** W-Net architechture, source: [W-Net paper](https://arxiv.org/abs/1711.08506).
 
 
 
@@ -43,13 +43,16 @@ In an earlier version of our code, we had a version of n-cut that all pixels to 
 We trained the model on multiple datasets. Of course, not all datasets are created equal. Some have large images, other have smaller images. Some are rectangular, some square. For this reason, cropping is required when training W-Net. It expects 224*224 images. Then there is the size of the dataset. 
 
 ##### Training on BSDS500
-[BSDS500[(https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html) only has 500 images, which uses 300 images for 
+[BSDS500[(https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html) only has 500 images, which uses 300 images for training and 200 for testing. 
+[ik weet niet wat de resultaten waren, hier stond augmentation nog aan?]
 
 ##### Training on CityScapes
+The Cityscapes dataset gave a very poor output during the training sessions. Outputs remained gray for a long period, presumably due to the monotonous color scheme, that will cause the model only to converge after many epochs.
 
 ##### Training on VOC2021
 The model was trained on VOC2012, a set of 17,000 images. Therefore, we chose not to augment any data. 
-Our final After training on 17,000 images of the VOC2012 testset,
+Our final training run was training on 17,000 images of the VOC2012 data set.
+[hier moet nog wat info ;)]
 
 
 

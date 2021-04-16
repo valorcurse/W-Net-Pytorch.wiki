@@ -14,7 +14,7 @@ To understand the behaviour of the W-Net model, we look at the idea an the way a
 ## Our Setup and Code Replication
 
 ### Reproduction Environment
-The W-Net paper did not publish the code they work with directly. Therefore, the community is left to reproduce the results by implementing their own W-Net. The actual architecture stemming from the U-Net concept, has a simple implementation and is based on deep learning standards. Mostly existing of convolutions and pooling, the structure from figure 1 can be implemented without much trouble. Reconstruction loss is also fairly straight forward, our implementation uses the [binary cross entropy from PyTorch](https://pytorch.org/docs/stable/nn.functional.html#binary-cross-entropy). The domain of our learning setup is depicted in Figure 2.
+The W-Net paper did not publish the code they work with directly. Therefore, the community is left to reproduce the results by implementing their own W-Net. The actual architecture stemming from the U-Net concept, has a simple implementation and is based on deep learning standards. Mostly existing of convolutions and pooling, the structure from figure 1 can be implemented without much trouble. Reconstruction loss is also fairly straight forward, our implementation uses the [MSE loss with sum reduction](https://pytorch.org/docs/stable/generated/torch.nn.MSELoss.html). The domain of our learning setup is depicted in Figure 2.
 ![learning model depiction](https://i.imgur.com/XYpchw7.png)  
 **Figure 2:** The idea of the W-NET in our circumstances.
 
@@ -56,7 +56,7 @@ The model did not, of course, perform perfectly everywhere. Although we believe 
 
 Below we will show you a couple of cherry-picked segmentations to show the potential of the algorithm, since due to time-constraints we cannot determine whether the poorer performance in some images is due to the algorithm or out specific reproduction.
 
-#### Evaluating on BSDS500
+#### Evaluating on BSDS500 [[1]](https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html)
 The dataset used by the paper for its evaluation. The dataset consists of 500 images with a wide range of subjects.
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
@@ -66,8 +66,10 @@ The dataset used by the paper for its evaluation. The dataset consists of 500 im
   <img src="https://i.imgur.com/spZ7quk.png" width="200" />
 </p>
 
+In these high-contrast images, the model seems to perform almost perfectly even without any post-processing.
 
-#### Evaluating on CityScapes
+#### Evaluating on CityScapes [[2]](https://www.cityscapes-dataset.com/)
+CityScapes provides a large dataset of stereoimages from urban scenery.
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
   <img src="https://i.imgur.com/eSx9W3d.png" width="200" />
@@ -76,7 +78,10 @@ The dataset used by the paper for its evaluation. The dataset consists of 500 im
   <img src="https://i.imgur.com/7eLdi3g.png" width="200" />
 </p>
 
-### Evaluating on wheat
+In these urban images, the model seems to be very good at segmenting roads and their markings. This is perhaps to be expected since there is a high contrast difference between the black roads and white markings. Once it gets to the minute details of the building, it starts to falter.
+
+### Evaluating on Global Wheat Detection [3]](https://www.kaggle.com/c/global-wheat-detection)
+The Global Wheat Detection challenge on Kraggle provides a large dataset of aerial picture of wheat fields, where the correct detection of the wheat density can be used by a farmer to make management decisions.
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
   <img src="https://i.imgur.com/WbvSQSS.png" width="200" />
@@ -89,6 +94,8 @@ The dataset used by the paper for its evaluation. The dataset consists of 500 im
 ### Combining Both Ablations to Aim for High Scoring Benchmarks
 [todo: metric evaluation and compare some well-performing experiments]\
 
+### Evaluating on Old School Runescape  [3]](https://oldschool.runescape.com/)
+As a quick application of the model on a real-time application, we decide to try how well it would perform segmenting a virtual world like the one of Runescape. 
 
-
-![gif](https://s4.gifyu.com/images/seg-osrs.gif)
+![gif](https://s4.gifyu.com/images/seg-osrs.gif)Although far from perfect and mostly due to the model being trained for 224x224 images (which loses a lot of information),
+the application was able to segment the video stream in real-time and, depending on the location in-game, provide promising segmentations.

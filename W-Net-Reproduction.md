@@ -6,7 +6,7 @@ W-Net aims for unsupervised image segmentation, a very popular problem which has
 #### W-Net Theory, Points of Attention and Pitfalls
 To understand the behaviour of the W-Net model, we look at the idea an the way a W-Net model is constructed. Its architecture consists of two consecutive U-Net Architectures. With a loss function over the first. The U-Net architecture is an autoencoder that does contractions with an expansion directly after. The contraction is a forwards step in the architecture that convolutes the images and does max pooling several times. This extracts the image features, which are used to create segmentation and for reconstruction of the original image.
 ![W-Net Structure](https://i.imgur.com/2srQC5O.png)  
-**Figure 1:** W-Net architechture, 
+**Figure 1:** W-Net architechture, source: [W-Net paper](https://arxiv.org/abs/1711.08506)
 
 
 

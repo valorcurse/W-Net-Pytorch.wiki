@@ -6,7 +6,7 @@ Like the [repo this was forked from](https://github.com/gr-b/W-Net-Pytorch), thi
 W-Net **[6]** aims for unsupervised image segmentation, a very popular problem which has been the subject of research for a long time. There are a few important studies that are relevant to, in particular U-net **[7]** and N-cut **[8]**. U-Net is a model that is trained with labeled data and does supervised learning. W-Net does not require labeled data and learns without supervision. In this section, we outline the paper's idea.
 
 ### W-Net Theory, Points of Attention and Pitfalls
-To understand the behaviour of the W-Net model, we look at the idea an the way a W-Net model is constructed. Its architecture consists of two consecutive U-Net Architectures. With a loss function over the first. The U-Net architecture is an autoencoder that does contractions with an expansion directly after. The contraction is a forwards step in the architecture that convolutes the images and does max pooling several times. This extracts the image features, which are used to create segmentation and for reconstruction of the original image.
+To understand the behaviour of the W-Net model, we look at the idea an the way a W-Net model is constructed. Its architecture consists of two consecutive U-Net Architectures. With a loss function over the first. The U-Net architecture is an autoencoder that does contractions with an expansion directly after. The contraction is a forwards step in the architecture that convolutes the images and does max pooling several times. This extracts the image features, which are used to create segmentation and for reconstruction of the original image.[^ref1]
 ![W-Net Structure](https://i.imgur.com/2srQC5O.png)  
 **Figure 1:** W-Net architechture, source: [W-Net paper](https://arxiv.org/abs/1711.08506).
 
@@ -133,3 +133,5 @@ https://www.cityscapes-dataset.com/
 **[7]** *U-Net: Convolutional Networks for Biomedical Image Segmentation. Ronneberger, O. Fischer, P, Brox T (2015)*
 
 **[8]** *Normalized cuts and image segmentation. Shi, J. Malik, J (2000)*
+
+[^ref1]:lalalala

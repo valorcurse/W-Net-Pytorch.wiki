@@ -44,7 +44,7 @@ The following gif is a progression of our training.
 
 <img src="https://freshcoders.nl/train.gif" />
 
-**Gif 1:** Progression of training [watch on external site](https://freshcoders.nl/train.gif)
+**Gif 1:** Progression of training [watch on external site](https://freshcoders.nl/train.gif?raw=true)
 
 Things to notice in the gif:
 - The noisiness of the segmentations are due to the high dropout rate (0.65). When running the model in evaluation mode it provides smooth surfaces.
@@ -98,7 +98,7 @@ The Global Wheat Detection challenge on Kraggle provides a large dataset of aeri
 ### Evaluating on Old School Runescape  [[4]](https://oldschool.runescape.com/)
 As a quick application of the model on a real-time application, we decide to try how well it would perform segmenting a virtual world like the one of Runescape. 
 
-<img src="https://s4.gifyu.com/images/seg-osrs.gif" />
+<img src="https://s4.gifyu.com/images/seg-osrs.gif?raw=true" />
 
 Although far from perfect and mostly due to the model being trained for 224x224 images (which loses a lot of information),
 the application was able to segment the video stream in real-time and, depending on the location in-game, provide promising segmentations.

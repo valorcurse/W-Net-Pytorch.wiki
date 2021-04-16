@@ -3,10 +3,10 @@
 Like the [repo this was forked from](https://github.com/gr-b/W-Net-Pytorch), this is an implementation of the [W-Net paper](https://arxiv.org/abs/1711.08506). Our goal is to reproduce the paper and its results (though, without postprocessing). We also perform some ablation studies. This documentation offers a way to reproduce _our_ results and shows and explains our findings.
 
 ## The W-Net Model in Short
-W-Net **[6]** aims for unsupervised image segmentation, a very popular problem which has been the subject of research for a long time. There are a few important studies that are relevant to, in particular U-net **[7]** and N-cut **[8]**. U-Net is a model that is trained with labeled data and does supervised learning. W-Net does not require labeled data and learns without supervision. In this section, we outline the paper's idea.
+W-Net **[6]** aims for unsupervised image segmentation, a very popular problem which has been the subject of research for a long time. There are a few important studies that are relevant to, in particular U-net **[7]** and N-cut **[8]**. U-Net is a model that is trained with labeled data and does supervised learning. W-Net does not require labeled data and learns without supervision. In this section, we outline the paper's idea. 
 
 ### W-Net Theory, Points of Attention and Pitfalls
-To understand the behaviour of the W-Net model, we look at the idea an the way a W-Net model is constructed. Its architecture consists of two consecutive U-Net Architectures. With a loss function over the first. The U-Net architecture is an autoencoder that does contractions with an expansion directly after. The contraction is a forwards step in the architecture that convolutes the images and does max pooling several times. This extracts the image features, which are used to create segmentation and for reconstruction of the original image.[^ref1]
+To understand the behaviour of the W-Net model, we look at the idea and the way a W-Net model is constructed. Its architecture consists of two consecutive U-Net Architectures. With a loss function over the first. The U-Net architecture is an autoencoder that does contractions with an expansion directly after. The contraction is a forward step in the architecture that convolutes the images and does max pooling several times. This extracts the image features, which are used to create segmentation and for reconstruction of the original image.
 ![W-Net Structure](https://i.imgur.com/2srQC5O.png)  
 **Figure 1:** W-Net architechture, source: [W-Net paper](https://arxiv.org/abs/1711.08506).
 
@@ -112,7 +112,11 @@ the application was able to segment the video stream in real-time and, depending
 promising segmentations.
 
 ### Combining Both Ablations to Aim for High Scoring Benchmarks
-[todo: metric evaluation and compare some well-performing experiments]
+
+The trained models of the final model, trained on the VOC2012 dataset, need to be evaluated to see the difference with the paper. By comparing ground truth images with the output of our learned model (the prediction), we find out how similar they are. We tested with BSD500 (with a metric) and some others without a metric for lack of compatible ground truth images. The BSD500 test set has ground truth images available, where 5 images have been segmented by human workers. Of these images, the Intersection over Union (IoU) is used. This methods is very similar to Segmentent Coverage and will compare the best matching segmentations of the prediction and the ground truth. 
+The results of this method was: mean IoU: 0.3296. 
+This does not come close to the numbers in the paper. We suspect this is due to the training time. As the loss of the model did not compare well against the paper.
+
 
 
 ## References

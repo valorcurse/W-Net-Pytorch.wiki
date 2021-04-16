@@ -54,6 +54,12 @@ The model was trained on VOC2012, a set of 17,000 images. Therefore, we chose no
 Our final training run was training on 17,000 images of the VOC2012 data set.
 [hier moet nog wat info ;)]
 
+#### Evaluating on CityScapes
+![](https://cdn.discordapp.com/attachments/567333177375457280/832273466504904784/122.png)
+![](https://cdn.discordapp.com/attachments/567333177375457280/832273656654725130/152.png)
+![](https://cdn.discordapp.com/attachments/567333177375457280/832273739915198515/154.png)
+![](https://cdn.discordapp.com/attachments/567333177375457280/832273894433619988/173.png)
+
 
 
 ### Combining Both Ablations to Aim for High Scoring Benchmarks

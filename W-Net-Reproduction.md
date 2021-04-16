@@ -27,11 +27,17 @@ One of the training runs was done with a dropout rate of 0.1, while the paper ha
 
 ## Ablation: soft-n-cut Implementation Variation
 Ideally, a normalized cut (n-cut) would be used to segment the image and use this as a backbone for the segmentations. That is, the segmentation loss is calculated against the value of the n-cut. This n-cut value is a strong condition in the W-Net model which which makes sure the segmentation is not overpowered by the reconstruction loss and as such, will be ineffective. In the code another problem arises, also discussed in the paper; the n-cut formula is not differentiable. This gives rise to the need for *soft-n-cut*, a differentiable version of n-cut.
-[insert no-n-cut training loss image from paper & refer]
+
+<img src="https://i.imgur.com/E5M7jMH.png" />
+
+**Figure 4**: The difference between using soft n-cut loss and not using soft n-cut loss
+
 Due to the difficulty and the differences with which soft-n-cut can be implemented, there will be many differences in training and evaluating the results. Additionally, the n-cut calculation is very heavy and will impact learning time strongly.
 
-In an earlier version of our code, we had a version of n-cut that all pixels to every other pixel.
-[needs fact checks]
+Instead of implementing the soft n-cut loss as specified in the paper, we used a slight variation of the soft n-cut used by a different WNet reproduction repository [[1]](https://github.com/gr-b/W-Net-Pytorch/blob/master/soft_n_cut_loss.py).
+The variation compares every pixel in each class to the class average, instead of to every other pixel. This saves a lot of memory and computation time, which are in dire need when running a large architecture like WNet on a home computer.
+From our preliminary tests, we did not find that there was a big difference in convergence speed between both. Since we could not train the original soft n-cut in a reasonable amount of time, we cannot compare both properly.
+
 
 
 ## Ablation: Training More and Training on Less
@@ -58,7 +64,7 @@ The model did not, of course, perform perfectly everywhere. Although we believe 
 
 Below we will show you a couple of cherry-picked segmentations to show the potential of the algorithm, since due to time-constraints we cannot determine whether the poorer performance in some images is due to the algorithm or out specific reproduction.
 
-#### Evaluating on BSDS500 [[1]](https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html)
+#### Evaluating on BSDS500 [[2]](https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html)
 The dataset used by the paper for its evaluation. The dataset consists of 500 images with a wide range of subjects.
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
@@ -70,7 +76,7 @@ The dataset used by the paper for its evaluation. The dataset consists of 500 im
 
 In these high-contrast images, the model seems to perform almost perfectly even without any post-processing.
 
-#### Evaluating on CityScapes [[2]](https://www.cityscapes-dataset.com/)
+#### Evaluating on CityScapes [[3]](https://www.cityscapes-dataset.com/)
 CityScapes provides a large dataset of stereoimages from urban scenery.
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
@@ -82,7 +88,7 @@ CityScapes provides a large dataset of stereoimages from urban scenery.
 
 In these urban images, the model seems to be very good at segmenting roads and their markings. This is perhaps to be expected since there is a high contrast difference between the black roads and white markings. Once it gets to the minute details of the building, it starts to falter.
 
-### Evaluating on Global Wheat Detection [[3]](https://www.kaggle.com/c/global-wheat-detection)
+### Evaluating on Global Wheat Detection [[4]](https://www.kaggle.com/c/global-wheat-detection)
 The Global Wheat Detection challenge on Kraggle provides a large dataset of aerial picture of wheat fields, where the correct detection of the wheat density can be used by a farmer to make management decisions.
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
@@ -94,10 +100,12 @@ The Global Wheat Detection challenge on Kraggle provides a large dataset of aeri
 
 Whe applying this model which was trained in a very general dataset to segment such specialized images, it seems to still be able to do quite a good job at differentiating between foliage and the wheat heads.
 
-### Evaluating on Old School Runescape  [[4]](https://oldschool.runescape.com/)
+### Evaluating on Old School Runescape  [[5]](https://oldschool.runescape.com/)
 As a quick application of the model on a real-time application, we decide to try how well it would perform segmenting a virtual world like the one of Runescape. 
 
 <img src="https://github.com/valorcurse/W-Net-Pytorch/blob/master/blog/images/seg-osrs.gif?raw=true" />
+
+**Gif 2**: Real-time segmentation of Old School Runescape
 
 Although far from perfect and mostly due to the model being trained for 224x224 images (which loses a lot of information),
 the application was able to segment the video stream in real-time and, depending on the location in-game, provide 

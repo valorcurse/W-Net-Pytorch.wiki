@@ -63,6 +63,15 @@ Our final training run was training on 17,000 images of the VOC2012 data set.
   <img src="https://i.imgur.com/7eLdi3g.png" width="200" />
 </p>
 
+### Evaluating on BSDS300
+
+<p style="display:block; margin-left: auto; margin-right: auto;">
+  <img src="https://i.imgur.com/sefPZLE.png" width="200" />
+  <img src="https://i.imgur.com/zq57x7c.png" width="200" /> 
+  <img src="https://i.imgur.com/fKFauVv.png" width="200" />
+  <img src="https://i.imgur.com/spZ7quk.png" width="200" />
+</p>
+
 
 ### Combining Both Ablations to Aim for High Scoring Benchmarks
 [todo: metric evaluation and compare some well-performing experiments]

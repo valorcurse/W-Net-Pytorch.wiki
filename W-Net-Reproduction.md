@@ -56,7 +56,7 @@ Our final training run was training on 17,000 images of the VOC2012 data set.
 
 #### Evaluating on CityScapes
 
-![](https://i.imgur.com/0C4tw16.png)  |  ![](https://i.imgur.com/hyddhRO.png) | ![](https://i.imgur.com/6Xf1bWS.png) | ![](https://i.imgur.com/CJeA8K9.png)
+![](https://i.imgur.com/0C4tw16.png | width=100)  |  ![](https://i.imgur.com/hyddhRO.png | width=100) | ![](https://i.imgur.com/6Xf1bWS.png | width=100) | ![](https://i.imgur.com/CJeA8K9.png | width=100)
 
 ### Combining Both Ablations to Aim for High Scoring Benchmarks
 [todo: metric evaluation and compare some well-performing experiments]

@@ -30,7 +30,7 @@ Ideally, a normalized cut (n-cut) would be used to segment the image and use thi
 
 <img src="https://i.imgur.com/E5M7jMH.png" />
 
-**Figure 4**: The difference between using soft n-cut loss and not using soft n-cut loss
+**Figure 3**: The difference between using soft n-cut loss and not using soft n-cut loss
 
 Due to the difficulty and the differences with which soft-n-cut can be implemented, there will be many differences in training and evaluating the results. Additionally, the n-cut calculation is very heavy and will impact learning time strongly.
 
@@ -64,7 +64,7 @@ The model did not, of course, perform perfectly everywhere. Although we believe 
 
 Below we will show you a couple of cherry-picked segmentations to show the potential of the algorithm, since due to time-constraints we cannot determine whether the poorer performance in some images is due to the algorithm or out specific reproduction.
 
-#### Evaluating on BSDS500 [[2]](https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html)
+#### Evaluating on [BSDS500](https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html) **[2]**
 The dataset used by the paper for its evaluation. The dataset consists of 500 images with a wide range of subjects.
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
@@ -76,7 +76,7 @@ The dataset used by the paper for its evaluation. The dataset consists of 500 im
 
 In these high-contrast images, the model seems to perform almost perfectly even without any post-processing.
 
-#### Evaluating on CityScapes [[3]](https://www.cityscapes-dataset.com/)
+#### Evaluating on [CityScapes](https://www.cityscapes-dataset.com/) **[3]**
 CityScapes provides a large dataset of stereoimages from urban scenery.
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
@@ -88,7 +88,7 @@ CityScapes provides a large dataset of stereoimages from urban scenery.
 
 In these urban images, the model seems to be very good at segmenting roads and their markings. This is perhaps to be expected since there is a high contrast difference between the black roads and white markings. Once it gets to the minute details of the building, it starts to falter.
 
-### Evaluating on Global Wheat Detection [[4]](https://www.kaggle.com/c/global-wheat-detection)
+#### Evaluating on [Global Wheat Detection](https://www.kaggle.com/c/global-wheat-detection) **[4]**
 The Global Wheat Detection challenge on Kraggle provides a large dataset of aerial picture of wheat fields, where the correct detection of the wheat density can be used by a farmer to make management decisions.
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
@@ -100,7 +100,7 @@ The Global Wheat Detection challenge on Kraggle provides a large dataset of aeri
 
 Whe applying this model which was trained in a very general dataset to segment such specialized images, it seems to still be able to do quite a good job at differentiating between foliage and the wheat heads.
 
-### Evaluating on Old School Runescape  [[5]](https://oldschool.runescape.com/)
+#### Evaluating on [Old School Runescape ](https://oldschool.runescape.com/)
 As a quick application of the model on a real-time application, we decide to try how well it would perform segmenting a virtual world like the one of Runescape. 
 
 <img src="https://github.com/valorcurse/W-Net-Pytorch/blob/master/blog/images/seg-osrs.gif?raw=true" />
@@ -112,4 +112,16 @@ the application was able to segment the video stream in real-time and, depending
 promising segmentations.
 
 ### Combining Both Ablations to Aim for High Scoring Benchmarks
-[todo: metric evaluation and compare some well-performing experiments]\
+[todo: metric evaluation and compare some well-performing experiments]
+
+
+## References
+
+**[1]** W-Net Pytorch, (2021), GitHub repository, [https://github.com/gr-b/W-Net-Pytorch/blob/master/soft_n_cut_loss.py](https://github.com/gr-b/W-Net-Pytorch/blob/master/soft_n_cut_loss.py)
+
+**[2]** Contour Detection and Hierarchical Image Segmentation , P. Arbelaez, M. Maire, C. Fowlkes and J. Malik.  IEEE TPAMI, Vol. 33, No. 5, pp. 898-916, May 2011.
+
+**[3]** M. Cordts, M. Omran, S. Ramos, T. Rehfeld, M. Enzweiler, R. Benenson, U. Franke, S. Roth, and B. Schiele, “The Cityscapes Dataset for Semantic Urban Scene Understanding,” in Proc. of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016.
+https://www.cityscapes-dataset.com/
+
+**[4]** David, Etienne, et al. "Global Wheat Head Detection (GWHD) dataset: a large and diverse dataset of high-resolution RGB-labelled images to develop and benchmark wheat head detection methods." _Plant Phenomics_ 2020 (2020).

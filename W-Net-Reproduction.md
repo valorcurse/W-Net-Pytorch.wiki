@@ -42,7 +42,7 @@ We have trained the model on a Nvidia GeForce GTX 1070. Training the final model
 The following gif is a progression of our training.
 (*Mind that there was a change of colormap halfway through the training because we didn't feel like the colormap we chose originally represented the segmentation correctly and due to time constraints we weren't able to retrain the whole model using one colormap*)
 
-<img src="/blog/images/train.gif" />
+<img src="https://github.com/valorcurse/W-Net-Pytorch/blog/images/train.gif" />
 
 **Gif 1:** Progression of training [watch on external site](https://freshcoders.nl/train.gif?raw=true)
 
@@ -98,7 +98,7 @@ The Global Wheat Detection challenge on Kraggle provides a large dataset of aeri
 ### Evaluating on Old School Runescape  [[4]](https://oldschool.runescape.com/)
 As a quick application of the model on a real-time application, we decide to try how well it would perform segmenting a virtual world like the one of Runescape. 
 
-<img src="/blog/images/seg-osrs.gif?raw=true" />
+<img src="https://github.com/valorcurse/W-Net-Pytorch/blog/images/seg-osrs.gif?raw=true" />
 
 Although far from perfect and mostly due to the model being trained for 224x224 images (which loses a lot of information),
 the application was able to segment the video stream in real-time and, depending on the location in-game, provide promising segmentations.

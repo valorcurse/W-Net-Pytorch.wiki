@@ -62,7 +62,7 @@ Things to notice in the gif:
 Using the model trained on the **[VOC2012](http://host.robots.ox.ac.uk:8080/pascal/VOC/voc2012/)** **[5]** dataset, we evaluated its performance visually on multiple datasets.
 The model did not, of course, perform perfectly everywhere. Although we believe this is more due our training process then the merits of the paper. 
 
-Below we will show you a couple of cherry-picked segmentations to show the potential of the algorithm, since due to time-constraints we cannot determine whether the poorer performance in some images is due to the algorithm or out specific reproduction.
+Below we will show you a couple of cherry-picked segmentations to show the potential of the algorithm, since due to time-constraints we cannot determine whether the poorer performance in some images is due to the algorithm or our specific reproduction.
 
 #### Evaluating on [BSDS500](https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/resources.html) **[2]**
 The dataset used by the paper for its evaluation. The dataset consists of 500 images with a wide range of subjects.

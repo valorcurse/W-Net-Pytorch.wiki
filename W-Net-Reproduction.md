@@ -3,7 +3,7 @@
 Like the [repo this was forked from](https://github.com/gr-b/W-Net-Pytorch), this is an implementation of the [W-Net paper](https://arxiv.org/abs/1711.08506). Our goal is to reproduce the paper and its results (though, without postprocessing). We also perform some ablation studies. This documentation offers a way to reproduce _our_ results and shows and explains our findings.
 
 ## The W-Net Model in Short
-W-Net aims for unsupervised image segmentation, a very popular problem which has been the subject of research for a long time. There are a few important studies that are relevant to, in particular *U-Net: Convolutional Networks for Biomedical Image Segmentation. Ronneberger, O. Fischer, P, Brox T (2015)* and *Normalized cuts and image segmentation. Shi, J. Malik, J (2000)*. U-Net is a model that is trained with labeled data and does supervised learning. W-Net does not require labeled data and learns without supervision. In this section, we outline the paper's idea.
+W-Net **[6]** aims for unsupervised image segmentation, a very popular problem which has been the subject of research for a long time. There are a few important studies that are relevant to, in particular U-net **[7]** and **[8]**. U-Net is a model that is trained with labeled data and does supervised learning. W-Net does not require labeled data and learns without supervision. In this section, we outline the paper's idea.
 
 ### W-Net Theory, Points of Attention and Pitfalls
 To understand the behaviour of the W-Net model, we look at the idea an the way a W-Net model is constructed. Its architecture consists of two consecutive U-Net Architectures. With a loss function over the first. The U-Net architecture is an autoencoder that does contractions with an expansion directly after. The contraction is a forwards step in the architecture that convolutes the images and does max pooling several times. This extracts the image features, which are used to create segmentation and for reconstruction of the original image.
@@ -30,7 +30,7 @@ Ideally, a normalized cut (n-cut) would be used to segment the image and use thi
 
 <img src="https://i.imgur.com/E5M7jMH.png" />
 
-**Figure 3**: The difference between using soft n-cut loss and not using soft n-cut loss
+**Figure 3**: The difference between using soft n-cut loss and not using soft n-cut loss **[6]**
 
 Due to the difficulty and the differences with which soft-n-cut can be implemented, there will be many differences in training and evaluating the results. Additionally, the n-cut calculation is very heavy and will impact learning time strongly.
 
@@ -117,14 +117,19 @@ promising segmentations.
 
 ## References
 
+**[1]** *W-Net Pytorch, (2021), GitHub repository, [https://github.com/gr-b/W-Net-Pytorch/blob/master/soft_n_cut_loss.py](https://github.com/gr-b/W-Net-Pytorch/blob/master/soft_n_cut_loss.py)*
 
-**[1]** W-Net Pytorch, (2021), GitHub repository, [https://github.com/gr-b/W-Net-Pytorch/blob/master/soft_n_cut_loss.py](https://github.com/gr-b/W-Net-Pytorch/blob/master/soft_n_cut_loss.py)
+**[2]** *Contour Detection and Hierarchical Image Segmentation , P. Arbelaez, M. Maire, C. Fowlkes and J. Malik.  IEEE TPAMI, Vol. 33, No. 5, pp. 898-916, May 2011.*
 
-**[2]** Contour Detection and Hierarchical Image Segmentation , P. Arbelaez, M. Maire, C. Fowlkes and J. Malik.  IEEE TPAMI, Vol. 33, No. 5, pp. 898-916, May 2011.
-
-**[3]** M. Cordts, M. Omran, S. Ramos, T. Rehfeld, M. Enzweiler, R. Benenson, U. Franke, S. Roth, and B. Schiele, “The Cityscapes Dataset for Semantic Urban Scene Understanding,” in Proc. of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016.
+**[3]** M. Cordts, M. Omran, S. Ramos, T. Rehfeld, M. Enzweiler, R. Benenson, U. Franke, S. Roth, and B. Schiele, “The Cityscapes Dataset for Semantic Urban Scene Understanding,” in Proc. of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2016.*
 https://www.cityscapes-dataset.com/
 
-**[4]** David, Etienne, et al. "Global Wheat Head Detection (GWHD) dataset: a large and diverse dataset of high-resolution RGB-labelled images to develop and benchmark wheat head detection methods." _Plant Phenomics_ 2020 (2020).
+**[4]** *David, Etienne, et al. "Global Wheat Head Detection (GWHD) dataset: a large and diverse dataset of high-resolution RGB-labelled images to develop and benchmark wheat head detection methods." _Plant Phenomics_ 2020 (2020).*
 
-**[5]** The PASCAL Visual Object Classes (VOC) Challenge, Everingham, M., Van Gool, L., Williams, C. K. I., Winn, J. and Zisserman, A., International Journal of Computer Vision, 88(2), 303-338, 2010_
+**[5]** *The PASCAL Visual Object Classes (VOC) Challenge, Everingham, M., Van Gool, L., Williams, C. K. I., Winn, J. and Zisserman, A., International Journal of Computer Vision, 88(2), 303-338, 2010_*
+
+**[6]** *Xia, Xide, and Brian Kulis. "W-net: A deep model for fully unsupervised image segmentation." _arXiv preprint arXiv:1711.08506_ (2017).*
+
+**[7]** *U-Net: Convolutional Networks for Biomedical Image Segmentation. Ronneberger, O. Fischer, P, Brox T (2015)*
+
+**[8]** *Normalized cuts and image segmentation. Shi, J. Malik, J (2000)*

@@ -19,18 +19,31 @@ The W-Net paper did not publish the code they work with directly. Therefore, the
 ![learning model depiction](https://i.imgur.com/XYpchw7.png)  
 **Figure 2:** The idea of the W-NET in our circumstances.
 
+The following hyperparameters were used in this reproduction:
+- Image size: 224x224
+- Batch size: 5
+- Classes (K): 20
+- Iterations: 100,000
+
+We tried to stay as close to the setup of the paper as possible, but we had do make some choices due to lack of resources (mostly memory problems). We could use at most a batch size of 5, in comparison to the paper's batch size of 10, but to try and compensate that we double the number of iterations from the paper's 50k to 100k.
+The paper never specifies how many classes (the variable K) they used for training, but by analyzing the Ncut loss from the paper (shown below) and through experimenting with different K's, we could deduce they used K=20.
+
+![losses](https://i.imgur.com/gicBFcC.png)
+**Figure 3**: The two losses shown in the paper **[8]**
+
+
 ### Mode Collapse
 One of the training runs was done with a dropout rate of 0.1, while the paper has used 0.65. This yielded a bad outcome very quickly. As Figure 3 shows, each image segmentation is the same. This is sometimes referred to as mode collapse. We did not see this behaviour after using 0.65 as the dropout rate.
 
 ![mode collapse](https://i.imgur.com/JgWSXa7.png)  
-**Figure 3:** An intermediary result from our training. The first row has training images, the second images shows the generated segmentation.
+**Figure 4:** An intermediary result from our training. The first row has training images, the second images shows the generated segmentation.
 
 ## Ablation: soft-n-cut Implementation Variation
 Ideally, a normalized cut (n-cut) would be used to segment the image and use this as a backbone for the segmentations. That is, the segmentation loss is calculated against the value of the n-cut. This n-cut value is a strong condition in the W-Net model which which makes sure the segmentation is not overpowered by the reconstruction loss and as such, will be ineffective. In the code another problem arises, also discussed in the paper; the n-cut formula is not differentiable. This gives rise to the need for *soft-n-cut*, a differentiable version of n-cut.
 
 <img src="https://i.imgur.com/E5M7jMH.png" />
 
-**Figure 3**: The difference between using soft n-cut loss and not using soft n-cut loss **[6]**
+**Figure 4**: The difference between using soft n-cut loss and not using soft n-cut loss **[6]**
 
 Due to the difficulty and the differences with which soft-n-cut can be implemented, there will be many differences in training and evaluating the results. Additionally, the n-cut calculation is very heavy and will impact learning time strongly.
 

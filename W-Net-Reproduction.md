@@ -1,12 +1,18 @@
 
+**Authors:** Nick Dekker <N.J.Dekker@student.tudelft.nl> TU Delft, student #4965388,  
+Marcelo Dias Avelino <M.DiasAvelino@student.tudelft.nl> TU Delft, student #4981669  
+**Date:** 16-04-2021
+
+## Introduction
+
 
 Like the [repo this was forked from](https://github.com/gr-b/W-Net-Pytorch), this is an implementation of the [W-Net paper [6]](https://arxiv.org/abs/1711.08506). Our goal is to reproduce the paper and its results (though, without postprocessing). We also perform some ablation studies. This documentation offers a way to reproduce _our_ results and shows and explains our findings.
 
 ## The W-Net Model in Short
-W-Net **[6]** aims for unsupervised image segmentation, a very popular problem which has been the subject of research for a long time. There are a few important studies that are relevant to, in particular U-net **[7]** and normalized-cut (N-cut) **[8]**. U-Net is a model that is trained with labeled data and does supervised learning. W-Net does not require labeled data and learns without supervision. In this section, we outline the paper's idea. 
+W-Net **[6]** aims for unsupervised image segmentation, a very popular problem which has been the subject of research for a long time. There are a few important studies that are relevant to, in particular U-net **[7]** and normalized-cut (n-cut) **[8]**. U-Net is a model that is trained with labeled data and does supervised learning. W-Net does not require labeled data and learns without supervision. In this section, we outline the paper's idea. 
 
-### W-Net Theory, Points of Attention and Pitfalls
-To understand the behaviour of the W-Net model, we look at the idea and the way a W-Net model is constructed. Its architecture consists of two consecutive U-Net Architectures. With a loss function over the first. The U-Net architecture is an autoencoder that does contractions with an expansion directly after. The contraction is a forward step in the architecture that convolutes the images and does max pooling several times. This extracts the image features, which are used to create segmentation and for reconstruction of the original image.
+### W-Net Architecture
+To understand the behaviour of the W-Net model, we look at the idea and the way a W-Net model is constructed. Its architecture consists of two consecutive U-Net Architectures. With a loss function over the first. The U-Net architecture is an autoencoder that does contractions with an expansion directly after. The contraction is a forward step in the architecture that convolutes the images and does max pooling several times. This extracts the image features, which are used to create segmentation and for reconstruction of the original image. All layers are shown in Figure 1.
 
 ![W-Net Structure](https://i.imgur.com/2srQC5O.png)  
 **Figure 1:** W-Net architechture, source: [W-Net paper](https://arxiv.org/abs/1711.08506).
@@ -26,31 +32,31 @@ The following hyperparameters were used in this reproduction:
 - Classes (K): 20
 - Iterations: 100,000
 
-We tried to stay as close to the setup of the paper as possible, but we had do make some choices due to lack of resources (mostly memory problems). We could use at most a batch size of 5, in comparison to the paper's batch size of 10, but to try and compensate that we double the number of iterations from the paper's 50k to 100k.
-The paper never specifies how many classes (the variable K) they used for training, but by analyzing the Ncut loss from the paper (shown below) and through experimenting with different K's, we could deduce they used K=20.
+We tried to stay as close to the setup of the paper as possible, but we had to make some choices due to lack of resources (mostly memory problems). We could use at most a batch size of 5, in comparison to the paper's batch size of 10. To try and compensate that, we double the number of iterations from the paper's 50k to 100k.
+The paper never specifies how many classes (the variable K) they used for training, but by analyzing the n-cut loss from the paper (shown below) and through experimenting with different Ks, we could deduce they used K=20.
 
-![losses](https://i.imgur.com/gicBFcC.png)
+![losses](https://i.imgur.com/gicBFcC.png)  
 **Figure 3**: The two losses shown in the paper **[8]**
 
 
 ### Mode Collapse
-One of the training runs was done with a dropout rate of 0.1, while the paper has used 0.65. This yielded a bad outcome very quickly. As Figure 3 shows, each image segmentation is the same. This is sometimes referred to as mode collapse. We did not see this behaviour after using 0.65 as the dropout rate.
+One of the training runs was done with a dropout rate of 0.1, while the paper has used 0.65. This yielded a bad outcome very quickly. As Figure 4 shows, each image segmentation is the same. This is sometimes referred to as mode collapse. We did not see this behaviour after using 0.65 as the dropout rate.
 
 ![mode collapse](https://i.imgur.com/JgWSXa7.png)  
 **Figure 4:** An intermediary result from our training. The first row has training images, the second images shows the generated segmentation.
 
 ## Ablation: soft-n-cut Implementation Variation
-Ideally, a normalized cut (n-cut) would be used to segment the image and use this as a backbone for the segmentations. That is, the segmentation loss is calculated against the value of the n-cut. This n-cut value is a strong condition in the W-Net model which which makes sure the segmentation is not overpowered by the reconstruction loss and as such, will be ineffective. In the code another problem arises, also discussed in the paper; the n-cut formula is not differentiable. This gives rise to the need for *soft-n-cut*, a differentiable version of n-cut.
+Ideally, a normalized cut (n-cut) would be used to segment the image and use this as a backbone for the segmentations. That is, the segmentation loss is calculated against the value of the n-cut. This n-cut value is a strong condition in the W-Net model which makes sure the segmentation is not overpowered by the reconstruction loss (as seen in Figure 5) and as such, will be ineffective. In the code another problem arises, also discussed in the paper; the n-cut formula is not differentiable. This gives rise to the need for *soft-n-cut*, a differentiable version of n-cut.
 
 <img src="https://i.imgur.com/E5M7jMH.png" />
 
-**Figure 4**: The difference between using soft n-cut loss and not using soft n-cut loss **[6]**
+**Figure 5**: The difference between using soft n-cut loss and not using soft n-cut loss **[6]**
 
 Due to the difficulty and the differences with which soft-n-cut can be implemented, there will be many differences in training and evaluating the results. Additionally, the n-cut calculation is very heavy and will impact learning time strongly.
 
-Instead of implementing the soft n-cut loss as specified in the paper, we used a slight variation of the soft n-cut used by a different WNet reproduction repository [[1]](https://github.com/gr-b/W-Net-Pytorch/blob/master/soft_n_cut_loss.py).
-The variation compares every pixel in each class to the class average, instead of to every other pixel. This saves a lot of memory and computation time, which are in dire need when running a large architecture like WNet on a home computer.
-From our preliminary tests, we did not find that there was a big difference in convergence speed between both. Since we could not train the original soft n-cut in a reasonable amount of time, we cannot compare both properly.
+Instead of implementing the soft-n-cut loss as specified in the paper, we used a slight variation of the soft-n-cut used by a different W-Net reproduction repository [[1]](https://github.com/gr-b/W-Net-Pytorch/blob/master/soft_n_cut_loss.py).
+The variation compares every pixel in each class to the class average, instead of to every other pixel. This saves a lot of memory and computation time, which are in dire need when running a large architecture like W-Net on a home computer.
+From our preliminary tests, we did not find that there was a big difference in convergence speed between both. Since we could not train the original soft-n-cut in a reasonable amount of time, we cannot compare both properly.
 
 
 
@@ -74,7 +80,7 @@ Things to notice in the gif:
 ### Evaluation
 
 Using the model trained on the **[VOC2012](http://host.robots.ox.ac.uk:8080/pascal/VOC/voc2012/)** **[5]** dataset, we evaluated its performance visually on multiple datasets.
-The model did not, of course, perform perfectly everywhere. Although we believe this is more due our training process then the merits of the paper. 
+The model did not, of course, perform perfectly everywhere. Although we believe this is more due to our training process then the merits of the paper. 
 
 Below we will show you a couple of cherry-picked segmentations to show the potential of the algorithm, since due to time-constraints we cannot determine whether the poorer performance in some images is due to the algorithm or our specific reproduction.
 
@@ -88,6 +94,8 @@ The dataset used by the paper for its evaluation. The dataset consists of 500 im
   <img src="https://i.imgur.com/spZ7quk.png" width="200" />
 </p>
 
+**Figure 6**: Our results on the BSDS dataset.
+
 In these high-contrast images, the model seems to perform almost perfectly even without any post-processing.
 
 #### Evaluating on [CityScapes](https://www.cityscapes-dataset.com/) **[3]**
@@ -100,10 +108,12 @@ CityScapes provides a large dataset of stereoimages from urban scenery.
   <img src="https://i.imgur.com/7eLdi3g.png" width="200" />
 </p>
 
+**Figure 7**: Our results on the CityScape dataset.
+
 In these urban images, the model seems to be very good at segmenting roads and their markings. This is perhaps to be expected since there is a high contrast difference between the black roads and white markings. Once it gets to the minute details of the building, it starts to falter.
 
 #### Evaluating on [Global Wheat Detection](https://www.kaggle.com/c/global-wheat-detection) **[4]**
-The Global Wheat Detection challenge on Kraggle provides a large dataset of aerial picture of wheat fields, where the correct detection of the wheat density can be used by a farmer to make management decisions.
+The Global Wheat Detection challenge on Kraggle provides a large dataset of aerial pictures of wheat fields, where the correct detection of the wheat density can be used by a farmer to make management decisions.
 
 <p style="display:block; margin-left: auto; margin-right: auto;">
   <img src="https://i.imgur.com/WbvSQSS.png" width="200" />
@@ -111,6 +121,8 @@ The Global Wheat Detection challenge on Kraggle provides a large dataset of aeri
   <img src="https://i.imgur.com/DaSeXL2.png" width="200" />
   <img src="https://i.imgur.com/4hp5GwJ.png" width="200" />
 </p>
+
+**Figure 8**: Our results on the wheat dataset.
 
 Whe applying this model which was trained in a very general dataset to segment such specialized images, it seems to still be able to do quite a good job at differentiating between foliage and the wheat heads.
 
@@ -129,9 +141,16 @@ promising segmentations.
 
 The trained models of the final model, trained on the VOC2012 dataset, need to be evaluated to see the difference with the paper. By comparing ground truth images with the output of our learned model (the prediction), we find out how similar they are. We tested with BSD500 (with a metric) and some others without a metric for lack of compatible ground truth images. The BSD500 test set has ground truth images available, where 5 images have been segmented by human workers. Of these images, the Intersection over Union (IoU) is used. This methods is very similar to Segmentent Coverage and will compare the best matching segmentations of the prediction and the ground truth. 
 The results of this method was: mean IoU: 0.3296. 
-This does not come close to the numbers in the paper. We suspect this is due to the training time. As the loss of the model did not compare well against the paper.
+This does not come close to the numbers in the paper (Figure 9). We suspect this is due to the training time. As the loss of the model did not compare well against the paper.
 
+![w-net scores](https://i.imgur.com/20etJwJ.png)  
+**Figure 9:** Results of the W-Net and competing segmenting methods [6].
 
+### Conclusion
+The W-Net paper purports to be one of the best (unsupervised) segmentation methods (Figure 9). Our results do not support this claim as of right now, when looking at the segmentation score (SC). However, visually, the image seem to segment well. 
+The BSDS500 ground truth may be based on certain segmentations, for which the algorithms in the score table are optimised and therefore produce a skewed image.
+
+For now, we consider the paper not fully reproced, we are skeptical about the performance outside the paper's testing domain. It is also unclear which training was performed by the authors, based on information such as reconstruction loss, which we could not reproduce. Our method may have to be trained for more epochs, as there is evidence that it segments well in some scenarios. We welcome further research, based on our approach.
 
 ## References
 

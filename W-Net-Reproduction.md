@@ -150,7 +150,7 @@ This does not come close to the numbers in the paper (Figure 9). We suspect this
 The W-Net paper purports to be one of the best (unsupervised) segmentation methods (Figure 9). Our results do not support this claim as of right now, when looking at the segmentation score (SC). However, visually, the image seem to segment well. 
 The BSDS500 ground truth may be based on certain segmentations, for which the algorithms in the score table are optimised and therefore produce a skewed image.
 
-For now, we consider the paper not fully reproced, we are skeptical about the performance outside the paper's testing domain. It is also unclear which training was performed by the authors, based on information such as reconstruction loss, which we could not reproduce. Our method may have to be trained for more epochs, as there is evidence that it segments well in some scenarios. We welcome further research, based on our approach.
+For now, we consider the paper not fully reproduced, we are skeptical about the performance outside the paper's testing domain. It is also unclear which training was performed by the authors, based on information such as reconstruction loss, which we could not reproduce. Our method may have to be trained for more epochs, as there is evidence that it segments well in some scenarios. We welcome further research, based on our approach.
 
 ## References
 
